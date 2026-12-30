@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#101813"><title>WILDLANDS — Last Signal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="world" aria-label="Wildlands game world"></canvas>
+    <div class="grain"></div>
+    <section id="lobby" class="screen">
+      <header class="topbar"><div class="brand"><span class="brand-mark">W</span><span>WILD<span class="accent">LANDS</span><small>LAST SIGNAL / FIELD TEST 01</small></span></div><div class="wallet"><span>◈ <b id="coin-count">2,450</b></span><span>◆ <b id="gem-count">180</b></span><button class="icon-btn" id="settings-open" aria-label="Settings">⚙</button></div></header>
+      <div class="lobby-copy"><div class="eyebrow"><i></i> OPERATION: DUSTFALL <span>•</span> SECTOR 07</div><h1>THE LAST<br><em>OUTPOST</em></h1><p>One island. A shrinking frontier.<br>Make your own way out.</p><div class="lobby-stats"><span><b>12</b> OPERATORS</span><span><b>01</b> LAST STANDING</span></div></div>
+      <div class="character-wrap"><div class="character-glow"></div><canvas id="hero" width="360" height="560"></canvas><div class="char-tag"><span class="tag-dot"></span> FIELD OPERATIVE <b>01</b><small>RANGER / STANDARD ISSUE</small></div><div class="rotate-hint">↔ DRAG TO ROTATE</div></div>
+      <div class="lobby-bottom"><div class="queue-card"><div class="queue-head"><span class="live-dot"></span> READY FOR DEPLOYMENT</div><div class="mode-row"><div><small>GAME MODE</small><strong id="mode-label">SOLO · CLASSIC</strong></div><button id="mode-switch">CHANGE ↗</button></div><button class="start-btn" id="start-match"><span>DEPLOY TO ISLAND</span><b>→</b></button><div class="queue-foot">EST. MATCH TIME <b>~ 4 MIN</b><span>● OFFLINE FIELD TEST</span></div></div><nav class="main-nav"><button class="nav-item active" data-tab="play"><i>⌂</i>PLAY</button><button class="nav-item" data-tab="loadout"><i>◈</i>LOADOUT</button><button class="nav-item" data-tab="missions"><i>▤</i>MISSIONS<span class="nav-alert"></span></button><button class="nav-item" data-tab="pass"><i>✦</i>FIELD PASS</button></nav></div>
+      <aside class="daily-card"><div class="daily-top"><span>DAILY OBJECTIVE</span><span class="reward">+250 ◈</span></div><strong>First contact</strong><p>Deal 300 damage in any match</p><div class="progress"><i></i></div><small>0 / 300 DAMAGE</small></aside>
+      <div id="tab-panel" class="tab-panel hidden"></div>
+    </section>
+    <section id="match-hud" class="hidden">
+      <div class="hud-top"><div class="status-pill"><span class="live-dot"></span> LIVE OPERATION <b id="phase-label">DROP IN</b></div><div class="top-center"><div class="timer-label">SAFE ZONE SHRINKS IN</div><div id="match-timer">02:00</div></div><div class="alive-pill"><span>♟</span> <b id="alive-count">12</b><small>ALIVE</small></div></div>
+      <div class="match-identity"><b>WILDLANDS</b><span>SECTOR 07 / DUSTFALL</span></div>
+      <div class="mini-map"><canvas id="minimap" width="150" height="150"></canvas><div class="map-label">SECTOR 07 <span>◉</span></div></div>
+      <div class="feed" id="kill-feed"></div>
+      <div class="player-stats"><div class="stat-top"><span>RANGER</span><b id="kills">0</b><small>ELIMS</small></div><div class="health-row"><span>HP</span><div class="meter"><i id="health-fill"></i></div><b id="health-value">100</b></div><div class="armor-row"><span>ARMOR</span><div class="meter armor"><i style="width:42%"></i></div></div><div class="weapon-card"><div class="weapon-icon">⌁</div><div><b id="weapon-name">AR-9</b><small id="ammo-count">30 / 120</small></div><span class="weapon-type">AUTO</span></div></div>
+      <div class="crosshair"><i></i><b></b><i></i><span></span></div><div id="toast" class="toast"></div><div id="damage-layer"></div>
+      <div id="touch-controls"><div class="move-area" id="move-area"><div class="stick-base"><div class="stick-knob" id="stick-knob"></div></div><small>MOVE</small></div><div class="look-area" id="look-area"></div><div class="action-cluster"><button class="action fire" data-action="fire"><span>✦</span><b>FIRE</b></button><button class="action ads" data-action="ads">⌖<small>ADS</small></button><button class="action jump" data-action="jump">↟<small>JUMP</small></button><button class="action crouch" data-action="crouch">▾<small>CROUCH</small></button><button class="action heal" data-action="heal">✚<small>HEAL</small></button><button class="action cover" data-action="cover">▰<small>COVER</small></button><button class="action reload" data-action="reload">↻<small>RELOAD</small></button></div></div>
+      <button id="pause-btn" class="pause-btn">Ⅱ</button>
+      <div id="drop-overlay" class="drop-overlay hidden"><div>INBOUND</div><strong>DROP INTO<br><em>DUSTFALL</em></strong><p>Find your ground. The frontier won't wait.</p><button id="drop-now">DEPLOY NOW <b>↘</b></button></div>
+      <div id="pause-panel" class="modal hidden"><div class="modal-card"><span class="eyebrow">FIELD MENU</span><h2>TAKE A BREATHER</h2><p>Your match is paused.</p><button class="start-btn" id="resume-match">RESUME MATCH <b>→</b></button><button class="sub-btn" id="leave-match">ABANDON OPERATION</button></div></div>
+      <div id="end-panel" class="modal hidden"><div class="modal-card"><span class="eyebrow" id="end-eyebrow">OPERATION COMPLETE</span><h2 id="end-title">FRONTIER<br>CLAIMED</h2><p id="end-copy">You made it out alive.</p><div class="result-stats"><span><b id="result-kills">0</b> ELIMINATIONS</span><span><b id="result-coins">+320</b> CREDITS</span></div><button class="start-btn" id="return-lobby">RETURN TO BASE <b>→</b></button></div></div>
+    </section>
+    <section id="settings-modal" class="modal hidden"><div class="modal-card settings-card"><button class="close-modal" id="settings-close">×</button><span class="eyebrow">PERSONALIZE YOUR FIELD KIT</span><h2>SETTINGS</h2><label>LOOK SENSITIVITY <b id="sens-value">55%</b><input id="sensitivity" type="range" min="20" max="100" value="55"></label><label>GRAPHICS QUALITY<select id="graphics"><option>Performance</option><option>Balanced</option><option>High</option></select></label><div class="setting-switch"><span>HUD LAYOUT EDITOR<small>Move controls to fit your grip</small></span><button id="hud-edit" class="toggle">OFF</button></div><button class="start-btn" id="settings-done">SAVE PREFERENCES <b>→</b></button></div></section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
